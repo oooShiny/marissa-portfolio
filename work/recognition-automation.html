@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automating a High-Touch Community Recognition Program · Marissa</title>
+  <meta name="description" content="Turning a manual fulfillment process into a scalable, trackable workflow.">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Marissa</a>
+    <nav class="site-nav">
+      <a href="../index.html#work" aria-current="page">Work</a>
+      <a href="../index.html#resume">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="cs-hero">
+    <div class="read">
+      <p class="eyebrow">Case study · Operations &amp; Automation</p>
+      <h1>Automating a High-Touch Community Recognition Program</h1>
+      <p class="subtitle">Turning a manual fulfillment process into a scalable, trackable workflow</p>
+      <dl class="meta">
+        <div><dt>My role</dt><dd>Community Engagement Program Manager</dd></div>
+        <div><dt>Tools</dt><dd>Microsoft Forms · Lists · SharePoint · Power Automate</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <article class="read cs-body">
+    <div class="callout warm"><p>I turned a manual, high-touch recognition process into a structured no-code workflow that connected intake, approval, fulfillment, inventory, shipment tracking, and delivery while preserving the personal experience at the heart of the program.</p></div>
+
+    <h2>Overview</h2>
+    <p>The Groundbreakers Jacket Program was designed to recognize community members who demonstrated meaningful leadership and contribution. The jacket represented an earned reward for activities such as hosting community experiences, sharing expertise, and participating in qualifying leadership opportunities.</p>
+    <p>As the program expanded, I saw an opportunity to improve the operational experience behind that recognition. Application information, eligibility decisions, sizing, shipping details, inventory, fulfillment status, and tracking all needed to be coordinated effectively.</p>
+    <p>I developed a no-code workflow using Microsoft Forms, Microsoft Lists, SharePoint, and Power Automate to centralize information, automate repetitive steps, and create greater visibility from application through delivery. The core workflow ultimately went live with automated Power Automate flows updating Microsoft Lists.</p>
+
+    <h2>Challenge</h2>
+    <p>A high-touch recognition program creates a surprisingly complex operational process behind the scenes.</p>
+    <p>Each jacket request could require:</p>
+    <ul class="cols">
+      <li>Applicant and contact information</li>
+      <li>Verification of the qualifying activity</li>
+      <li>Approval status</li>
+      <li>Jacket style and size</li>
+      <li>Shipping address and telephone information</li>
+      <li>Coordination with fulfillment</li>
+      <li>Shipment date</li>
+      <li>Tracking number</li>
+      <li>Fulfillment status</li>
+      <li>Inventory visibility</li>
+    </ul>
+    <p>The program also had limited quantities by size, making inventory an important consideration. Earlier program planning specifically identified the need to manage size-level inventory alongside eligibility, member information, shipment orders, returns, and distributed jackets.</p>
+    <p>Without an effective system of record, a manual process created opportunities for duplicated effort, inconsistent records, missed updates, and limited visibility into where an individual request stood.</p>
+    <p>The challenge became:</p>
+    <p class="question">How can I preserve the personal, celebratory experience of recognition while making the operational work behind it more consistent and scalable?</p>
+
+    <h2>My Role</h2>
+    <p>As Community Engagement Program Manager, I managed the recognition experience and developed its supporting operational workflow.</p>
+    <p>My role included:</p>
+    <ul>
+      <li>Translating program needs into workflow requirements</li>
+      <li>Identifying the information needed at each stage</li>
+      <li>Building Microsoft Forms for structured data collection</li>
+      <li>Structuring Microsoft Lists to serve as the operational tracking layer</li>
+      <li>Building and troubleshooting Power Automate cloud flows</li>
+      <li>Developing status and fulfillment tracking</li>
+      <li>Managing shipping information and coordination</li>
+      <li>Tracking inventory and size availability</li>
+      <li>Testing workflow logic</li>
+      <li>Troubleshooting failed or incomplete automation</li>
+      <li>Maintaining visibility from application through delivery</li>
+      <li>Documenting processes so the program could transition to other team members</li>
+    </ul>
+    <p>The resulting tracker included fields for applicant information, nomination source, qualifying activity, jacket selection, approval outcome, fulfillment status, shipping date, and tracking number.</p>
+
+    <h2>Approach</h2>
+
+    <h3>1. Map the End-to-End Journey</h3>
+    <p>I started by defining the major stages of the process:</p>
+    <ul class="flow">
+      <li>Qualifying Activity</li><li class="arrow">→</li>
+      <li>Request</li><li class="arrow">→</li>
+      <li>Review</li><li class="arrow">→</li>
+      <li>Approval</li><li class="arrow">→</li>
+      <li>Shipping Information</li><li class="arrow">→</li>
+      <li>Fulfillment</li><li class="arrow">→</li>
+      <li>Shipment</li><li class="arrow">→</li>
+      <li>Delivery</li>
+    </ul>
+    <p>This helped separate the member experience from the internal operational steps required to deliver it.</p>
+    <p>It also helped identify the data required at each stage rather than trying to collect and manage everything manually in a single step.</p>
+
+    <h3>2. Standardize Data Collection</h3>
+    <p>I used Microsoft Forms to standardize the information submitted for jacket fulfillment.</p>
+    <p>The workflow captured information such as:</p>
+    <ul class="cols">
+      <li>Name</li>
+      <li>Community email</li>
+      <li>Qualifying activity</li>
+      <li>Jacket style</li>
+      <li>Size</li>
+      <li>Shipping address</li>
+      <li>Telephone number</li>
+    </ul>
+    <p>The 2026 program roadmap documents Microsoft Forms as the mechanism for collecting jacket size and shipping information and connecting that information to a list used to manage fulfillment.</p>
+    <p>This reduced reliance on information being collected across disconnected messages and created more consistent structured data.</p>
+
+    <h3>3. Create an Operational System of Record</h3>
+    <p>I used Microsoft Lists / SharePoint to centralize program records.</p>
+    <p>Instead of simply knowing that someone had completed a form, the tracking structure provided visibility into where each recipient was in the fulfillment lifecycle.</p>
+    <p>Statuses could distinguish requests that were:</p>
+    <ul class="flow">
+      <li>Under Review</li><li class="arrow">→</li>
+      <li>Approved</li><li class="arrow">→</li>
+      <li>Waiting for Fulfillment</li><li class="arrow">→</li>
+      <li>Shipped</li><li class="arrow">→</li>
+      <li>Delivered</li>
+    </ul>
+    <p>The resulting records captured approval outcomes, shipping dates, fulfillment statuses, tracking information, and recipient details in a single operational view.</p>
+
+    <h3>4. Automate Routine Updates</h3>
+    <p>I built Power Automate flows to connect Forms and Microsoft Lists so that information could move between systems without requiring every update to be manually re-entered.</p>
+    <p>By September 2026, the core workflow was live and managed through Microsoft Forms, Lists, and Power Automate, with automated flows updating the Microsoft List.</p>
+    <p>This transformed the process from primarily manual record handling into a more structured workflow where automation handled repeatable process steps and the program manager could focus on exceptions, member experience, and fulfillment.</p>
+
+    <h3>5. Add Inventory Visibility</h3>
+    <p>Because jackets existed in specific styles and sizes, fulfillment wasn't only a shipping problem. It was also an inventory-management problem.</p>
+    <p>I developed inventory tracking that provided visibility into available quantities and flagged inventory states such as in stock, low stock, and out of stock.</p>
+    <p>This created the foundation for more proactive inventory planning and reduced the risk of approving a selection without understanding whether it could actually be fulfilled.</p>
+
+    <h2>Stakeholder Alignment</h2>
+    <p>The workflow crossed multiple functions.</p>
+    <p>I needed to translate community-program requirements into information that could support fulfillment and logistics while maintaining a simple experience for recipients.</p>
+    <p>The original process design identified different operational roles around the experience, including the community member, community manager, and shipping function, as well as records for eligibility, member details, inventory, recognition, and shipment status.</p>
+    <p>My role was effectively the connector between:</p>
+    <ul class="flow">
+      <li>Community recognition</li><li class="arrow">→</li>
+      <li>Member information</li><li class="arrow">→</li>
+      <li>Operational tracking</li><li class="arrow">→</li>
+      <li>Inventory</li><li class="arrow">→</li>
+      <li>Shipping</li><li class="arrow">→</li>
+      <li>Delivery</li>
+    </ul>
+    <p>That required balancing the experience members saw with the operational information internal teams needed to complete fulfillment successfully.</p>
+
+    <h2>Customer Readiness &amp; Change Management</h2>
+    <p>Automation could not make the recognition experience feel transactional.</p>
+    <p>The external experience still needed to communicate:</p>
+    <ul>
+      <li>Why the individual was being recognized</li>
+      <li>What they needed to provide</li>
+      <li>What happened next</li>
+      <li>What the jacket represented</li>
+    </ul>
+    <p>The program positioned the jacket as recognition for leadership and meaningful community contribution, rather than ordinary promotional merchandise.</p>
+    <p>I therefore treated automation as the operational layer behind the experience, not the experience itself.</p>
+    <p>Structured forms made requests easier to complete. Status tracking made fulfillment easier to manage. Automation reduced administrative work. But communications remained personal and celebratory.</p>
+    <p>That distinction was important:</p>
+    <div class="callout"><p>Automate the process, not the relationship.</p></div>
+
+    <h2>Quality Assurance &amp; Validation</h2>
+    <p>Building the workflow required iterative testing rather than a one-time launch.</p>
+    <p>I validated:</p>
+    <ul class="cols">
+      <li>Form field mappings</li>
+      <li>Power Automate triggers</li>
+      <li>List updates</li>
+      <li>Approval outcomes</li>
+      <li>Status changes</li>
+      <li>Fulfillment status logic</li>
+      <li>Shipping information</li>
+      <li>Tracking numbers</li>
+      <li>Inventory information</li>
+      <li>Delivered status</li>
+    </ul>
+    <p>The operational tracker shows records progressing through statuses including approval, shipment, and delivery, with tracking information captured where applicable.</p>
+    <p>I also worked through exceptions and adjusted the workflow when automation did not produce the expected result.</p>
+    <p>That troubleshooting process was an important part of the project. Rather than abandoning automation when something failed, I isolated individual steps, checked field mappings and conditions, tested again, and refined the workflow until the process behaved reliably.</p>
+
+    <h2>Results</h2>
+    <p>The project transformed a high-touch recognition program into a more structured and manageable operational workflow.</p>
+    <p>The new process provided:</p>
+    <ul>
+      <li>Centralized program data instead of information scattered across individual interactions</li>
+      <li>Standardized intake through Microsoft Forms</li>
+      <li>Automated record updates using Power Automate</li>
+      <li>End-to-end status visibility from request through delivery</li>
+      <li>Structured approval tracking</li>
+      <li>Shipment and tracking visibility</li>
+      <li>Inventory awareness by jacket type and size</li>
+      <li>A repeatable process that could be documented and transitioned to other team members</li>
+    </ul>
+    <p>The core Forms, Lists, and Power Automate workflow was live, while additional inventory automation and regional fulfillment reporting were identified as potential future enhancements.</p>
+    <p>Most importantly, the solution helped ensure that the operational complexity behind the program did not diminish the experience of recognition itself.</p>
+
+    <div class="compare">
+      <div class="before">
+        <h4>Before</h4>
+        <ol>
+          <li>Manual intake</li>
+          <li>Disconnected tracking</li>
+          <li>Repetitive updates</li>
+          <li>Limited status visibility</li>
+        </ol>
+      </div>
+      <div class="after">
+        <h4>After</h4>
+        <ol>
+          <li>Structured intake</li>
+          <li>Centralized record</li>
+          <li>Automated updates</li>
+          <li>Fulfillment tracking</li>
+          <li>Delivery visibility</li>
+        </ol>
+      </div>
+    </div>
+
+    <h2>Skills Demonstrated</h2>
+    <ul class="tags">
+      <li>Program Management</li>
+      <li>Community Operations</li>
+      <li>Process Design &amp; Improvement</li>
+      <li>Workflow Automation</li>
+      <li>Microsoft Power Automate</li>
+      <li>Microsoft Forms</li>
+      <li>Microsoft Lists &amp; SharePoint</li>
+      <li>Requirements Definition</li>
+      <li>No-Code Solution Development</li>
+      <li>Operational Design</li>
+      <li>Data Management</li>
+      <li>Inventory Management</li>
+      <li>Quality Assurance &amp; Testing</li>
+      <li>Troubleshooting &amp; Root-Cause Analysis</li>
+      <li>Stakeholder Management</li>
+      <li>Change Management</li>
+      <li>Customer / Member Experience</li>
+      <li>Program Documentation &amp; Knowledge Transfer</li>
+    </ul>
+
+    <nav class="pager">
+      <a href="community-ecosystem.html"><span>Previous</span><strong>← Building an Integrated Community Engagement Ecosystem</strong></a>
+      <a class="next" href="community-migration.html"><span>Next case study</span><strong>Leading a Global Support Community Migration →</strong></a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Marissa</span>
+    <a href="../index.html">← All work</a>
+  </div>
+</footer>
+
+</body>
+</html>
