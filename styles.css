@@ -165,7 +165,7 @@ p { margin: 0 0 1em; }
   border-radius: 14px;
   padding: 40px;
 }
-.resume-grid { display: grid; grid-template-columns: 220px 1fr; gap: 12px 40px; }
+.resume-grid { display: grid; grid-template-columns: 200px 1fr; gap: 40px 40px; }
 .resume-grid h3 {
   font-family: var(--sans);
   font-size: .8rem;
@@ -174,8 +174,6 @@ p { margin: 0 0 1em; }
   color: var(--muted);
   margin-top: 6px;
 }
-.resume-grid > div + h3,
-.resume-grid > ul + h3 { margin-top: 24px; }
 .job { margin-bottom: 20px; }
 .job h4 { font-family: var(--sans); font-size: 1.05rem; margin: 0; }
 .job .where { color: var(--muted); font-size: .92rem; margin-bottom: 6px; }
@@ -352,7 +350,8 @@ figcaption { margin-top: 10px; font-size: .9rem; color: var(--muted); }
   .site-nav a { margin-left: 16px; }
   .hero { padding: 56px 0 32px; }
   .resume { padding: 24px; }
-  .resume-grid { grid-template-columns: 1fr; }
+  .resume-grid { grid-template-columns: 1fr; row-gap: 8px; }
+  .resume-grid > h3:not(:first-child) { margin-top: 32px; }
   .compare { grid-template-columns: 1fr; }
   .cards { grid-template-columns: 1fr; }
   ul.cols { columns: 1; }
@@ -367,3 +366,77 @@ figcaption { margin-top: 10px; font-size: .9rem; color: var(--muted); }
 /* Chip-style lists shouldn't inherit the article list indent */
 .cs-body ul.flow,
 .cs-body ul.tags { padding-left: 0; }
+
+/* ---------- Stats strip ---------- */
+.stats {
+  list-style: none;
+  padding: 0;
+  margin: 56px 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.stats li { padding: 22px 20px 20px 0; }
+.stats li + li { padding-left: 20px; border-left: 1px solid var(--line); }
+.stats strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.stats span { font-size: .92rem; color: var(--ink-soft); }
+.stats-note { margin-top: 10px; font-size: .85rem; color: var(--muted); }
+
+/* ---------- Resume details ---------- */
+.resume-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 8px 24px; }
+.contact-line { margin: 0 0 .6em; color: var(--ink-soft); }
+.summary { font-family: var(--serif); font-size: 1.15rem; line-height: 1.55; margin: 0; }
+.company + .company { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
+.company-name { font-family: var(--serif); font-size: 1.3rem; margin: 0; }
+.company-name span { font-family: var(--sans); font-size: .9rem; font-weight: 400; color: var(--muted); }
+.company > .where { margin-bottom: 18px; }
+.job h5 { font-size: 1.02rem; margin: 0; }
+.job .dates { font-size: .88rem; color: var(--muted); margin-bottom: 6px; }
+.job ul, ul.plain { margin: 0; padding-left: 1.2em; }
+.job li, ul.plain li { margin-bottom: .45em; color: var(--ink-soft); }
+.job li::marker, ul.plain li::marker { color: var(--accent); }
+.job li a { white-space: nowrap; font-weight: 600; font-size: .92rem; }
+.skills h5 { font-size: .92rem; margin: 0 0 4px; }
+.skills h5:not(:first-child) { margin-top: 14px; }
+.skills .tags { margin: 0; }
+.resume-grid > div p:last-child { margin-bottom: 0; }
+
+/* ---------- Contact ---------- */
+.contact-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 14px;
+  padding: 40px;
+}
+.contact-card h2, .contact-card .eyebrow { color: #fff; }
+.contact-card .eyebrow { opacity: .8; }
+.contact-card p { margin: 0; opacity: .92; }
+.contact-card .btn { background: #fff; color: var(--accent); border-color: #fff; }
+.contact-card .btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+@media (max-width: 720px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stats li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .stats li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .contact-card { padding: 28px; }
+}
+
+/* Line resume labels up with the first line of their content */
+.resume-grid { align-items: baseline; }
+.resume-grid h3 { margin-top: 0; }
+
+/* Keep anchored sections clear of the sticky header */
+section[id] { scroll-margin-top: 40px; }
